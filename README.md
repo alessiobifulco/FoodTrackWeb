@@ -1,52 +1,63 @@
-# Project Setup: FoodTruckWeb
+# FoodTruckWeb: Web Application for Food Truck Management
 
-Questa guida fornisce le istruzioni passo-passo per configurare e avviare il progetto FoodTruckWeb in un ambiente di sviluppo locale.
+**Project for the Web Technologies course**, developed using **PHP** and **Vanilla JavaScript** following a **multi-tier (client-server) architecture**.
 
-## 1. Requisiti
+---
 
-Prima di iniziare, assicurati di avere installato sul tuo sistema:
+## Core Concept
 
-* Un ambiente di sviluppo web locale come **XAMPP**, che include Apache (web server), PHP e MySQL (database).
+This project is a complete web platform for managing a food truck service, designed for a university campus context.  
+The goal is to provide a simple and intuitive interface for ordering food with delivery within the campus.
 
-## 2. Installazione e Configurazione
+The platform models interactions between two main roles:
 
-Segui questi passaggi nell'ordine indicato.
+- **Seller User:** Manages the product catalog (menu), views and updates order status in real-time, and handles communication with customers.  
+- **Customer User:** Can register, browse the menu, compose personalized products (e.g., sandwiches), place an order for a specific time slot, and receive notifications about order status.  
 
-### Step 1: Scarica il Progetto
-Clona o scarica il repository del progetto e posizionalo all'interno della cartella `htdocs` della tua installazione di XAMPP (solitamente `C:\xampp\htdocs`).
+---
 
-Se usi Git, apri un terminale in `C:\xampp\htdocs` e lancia:
-```bash
-# Sostituisci con l'URL del tuo repository
-git clone [https://github.com/tuo-username/FoodTruckWeb.git](https://github.com/tuo-username/FoodTruckWeb.git)
-```
+## Software Architecture (Multi-Tier)
 
-### Step 2: Imposta il Database
-1.  Avvia i moduli **Apache** e **MySQL** dal pannello di controllo di XAMPP.
-2.  Apri il browser e vai a `http://localhost/phpmyadmin/`.
-3.  Crea un nuovo database vuoto chiamato `FoodTruckDB`.
-4.  Seleziona il database `FoodTruckDB` appena creato nel menu a sinistra.
-5.  Vai alla scheda "**Importa**" in alto.
-6.  Importa gli script SQL forniti nella cartella `database/`:
-    * Per prima cosa, importa il file `createtable.sql`, per creare la struttura di tutte le tabelle.
-    * Subito dopo, importa il file `populatetable.sql` per inserire i dati iniziali (prodotti, utenti, ecc.).
+The application follows a **multi-tier architecture**, separating responsibilities into distinct logical components:
 
-### Step 3: Configura la Connessione al Database
-1.  Apri il file `config/db.php` con un editor di codice.
-2.  Verifica che le credenziali corrispondano al tuo ambiente XAMPP. La configurazione di default di solito ha `root` come utente e nessuna password.
+- **Presentation Tier (Client):** The user interface runs in the browser, built with HTML5, CSS3, and JavaScript. Responsible for displaying data and capturing user interactions.  
+- **Application Tier (Server):** The "brain" of the application, written in PHP. Handles requests from the client, applies business logic (e.g., total calculation, credential verification, order updates), and communicates with the database.  
+- **Data Tier (Database):** The persistence layer, implemented with MySQL/MariaDB. Stores all information securely and in a structured manner: users, products, orders, messages, and notifications.  
 
-    ```php
-    define('DB_SERVER', 'localhost');
-    define('DB_USERNAME', 'root');
-    define('DB_PASSWORD', ''); 
-    define('DB_NAME', 'FoodTruckDB');
-    ```
+---
 
-## 3. Avvio
+## Patterns and Practices Used
 
-Se tutti i passaggi sono stati completati, puoi avviare l'applicazione.
-Naviga con il browser all'URL della cartella `public`:
+The software design incorporates several practices to improve **structure** and **maintainability**:
 
-**`http://localhost/FoodTruckWeb/public/`**
+- **Template View:** PHP pages include common files (e.g., `header.php`, `footer.php`) as templates. Ensures consistent layout across the site and centralizes interface changes.  
+- **API Endpoints:** Specific PHP files (e.g., `admin_actions.php`, `manage_account.php`) return JSON responses instead of HTML. Enables clean communication with JavaScript for AJAX functionalities.  
+- **Event Delegation (JavaScript):** A single listener is attached to a parent container instead of individual buttons, improving efficiency in dynamic lists like orders, messages, and notifications.  
 
-Se visualizzi la homepage del sito, l'installazione è stata completata con successo.
+---
+
+## Technologies and Key Features
+
+### Languages
+
+- **PHP (Server-side):** Backend logic and database interaction.  
+- **JavaScript (Client-side):** Vanilla JS for interactivity, form validation, and AJAX calls.  
+- **HTML5 Semantic:** Use of tags like `<main>`, `<section>`, `<nav>`, and `<aside>` for logical and accessible structure.  
+- **CSS3:** For styling and responsive design.  
+
+### Features and Techniques
+
+- **AJAX (Fetch API):** Provides a smooth, reactive user experience by avoiding page reloads for actions like:  
+  - Updating the shopping cart in real-time.  
+  - Updating order status.  
+  - Managing messages and notifications.  
+  - Changing passwords.  
+- **Responsive Design:** Layout adapts to different screen sizes, from desktop to mobile, using CSS Media Queries.  
+- **Secure Password Management:** User passwords are hashed with salt using PHP’s `password_hash()` and `password_verify()`.  
+- **Brute-Force Protection:** Login system temporarily blocks accounts after excessive failed login attempts.  
+
+---
+
+## Contatti
+
+* Alessio Bifulco: `alessio.bifulco@studio.unibo.it`
